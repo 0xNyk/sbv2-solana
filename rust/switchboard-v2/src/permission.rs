@@ -1,10 +1,10 @@
 use super::error::SwitchboardError;
 use anchor_lang::prelude::*;
-// use bytemuck::{Pod, Zeroable};
 use solana_program::entrypoint::ProgramResult;
 use solana_program::instruction::Instruction;
 use solana_program::program::{invoke, invoke_signed};
-// use std::cell::Ref;
+
+// PermissionSet
 
 #[derive(Copy, Clone, AnchorSerialize, AnchorDeserialize, Eq, PartialEq)]
 pub enum SwitchboardPermission {
