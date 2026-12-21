@@ -43,6 +43,9 @@ client = ["anchor-lang", "anchor-client", "tokio", "tokio-util", "futures", "arc
 ## Alias for `client` feature - explicitly uses Solana SDK v2.
 client-v2 = ["client"]
 
+## Build V1 transactions with the existing off-chain transaction builder.
+transaction-v1 = ["client", "dep:solana-message", "dep:solana-signature", "dep:solana-signer", "dep:solana-transaction"]
+
 ## Client feature using Solana v3 crates.
 client-v3 = ["tokio", "tokio-util", "futures", "arc-swap", "reqwest", "prost", "pbjson", "dashmap", "tokio-stream", "base58", "bs58", "lazy_static", "hex", "base64", "serde_json", "switchboard-utils", "solana-v3", "dep:solana-client-v3"]
 
@@ -105,6 +108,10 @@ sha2 = "0.10.8"
 solana-client-v2 = { package = "solana-client", version = ">=2,<3", optional = true }
 solana-client-v3 = { package = "solana-client", version = ">=3", optional = true }
 solana-commitment-config = "3.0.0"
+solana-message = { version = "5", optional = true }
+solana-signature = { version = "3", optional = true }
+solana-signer = { version = "4", optional = true }
+solana-transaction = { version = "5", features = ["wincode"], optional = true }
 solana-program-v2 = { package = "solana-program", version = ">=2,<3", optional = true }
 solana-program-v3 = { package = "solana-program", version = ">=3", optional = true }
 spl-associated-token-account = { version = ">=3", features = ["no-entrypoint"] }

@@ -1,3 +1,6 @@
+#[cfg(feature = "transaction-v1")]
+mod v1;
+
 use crate::*;
 
 use crate::Pubkey;
@@ -688,7 +691,7 @@ impl TryFrom<TransactionBuilder> for VersionedTransaction {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ::solana_program::instruction::AccountMeta;
+    use crate::solana_program::instruction::AccountMeta;
     use anchor_client::solana_sdk::signer::keypair::Keypair;
     use tokio::sync::{OnceCell, RwLock};
 
@@ -750,7 +753,7 @@ mod tests {
     fn test_add_compute_budget_ixs() {
         let payer = Arc::new(Keypair::new());
         let payer_pubkey = payer.pubkey();
-        let payer_pubkey_converted = ::solana_program::pubkey::Pubkey::new_from_array(payer_pubkey.to_bytes());
+        let payer_pubkey_converted = Pubkey::new_from_array(payer_pubkey.to_bytes());
 
         let tx = TransactionBuilder::new_with_payer(payer.clone())
             .add_ix(Instruction::new_with_bytes(

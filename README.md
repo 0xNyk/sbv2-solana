@@ -47,6 +47,22 @@ Add `switchboard-on-demand` to your `Cargo.toml`:
 switchboard-on-demand = "0.8.0"
 ```
 
+### V1 transactions in the off-chain client
+
+Enable the optional `transaction-v1` feature to build V1 messages from the existing SDK 2 instructions and signers. With a `TransactionBuilder` containing the payer, instructions and required signers, supply a recent blockhash and both limits.
+
+```rust,ignore
+let transaction = builder
+    .set_recent_blockhash(blockhash)
+    .set_compute_units(300_000)
+    .set_priority_fees(7_500)
+    .to_v1_tx(16 * 1024 * 1024)?;
+```
+
+The argument to `to_v1_tx` is the maximum loaded account data in bytes. Here the builder converts 7,500 micro-lamports per compute unit into a total priority fee of 2,250 lamports. V1 uses the same caps as the legacy builder. Omit lookup tables and compute budget instructions.
+
+Use `to_v1_message` for external signing. The signed result of `to_v1_tx` is a `solana-transaction` 5.x transaction. Use a compatible RPC client such as `solana-rpc-client` 4.4.x to simulate or submit it.
+
 ### Using on chain
 
 ```rust
